@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Castinnova | Experiencia Interactiva</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-teal-200 selection:text-teal-900">
+
+    <nav class="w-full bg-white shadow-sm border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <img src="Logo de CastInnova.png" alt="CastInnova Logo" class="site-logo">
+                    <span class="text-2xl font-bold text-teal-700 tracking-tight"></span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+                    <a href="#servicios" class="hover:text-teal-600 transition-colors">Servicios</a>
+                    <a href="#impacto" class="hover:text-teal-600 transition-colors">Beneficios</a>
+                    <a href="#soluciones" class="hover:text-teal-600 transition-colors">Soluciones</a>
+                    <a href="#contacto" class="text-teal-600 font-bold">Contactar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-teal-800 uppercase bg-teal-100 rounded-full">
+                    Socio Tecnológico Integral
+                </div>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-stone-900 tracking-tight mb-6 leading-tight">
+                    Para que su dispositivo <span class="text-teal-600">vuele</span> y su bolsillo <span class="text-orange-500">no duela</span>.
+                </h1>
+                <p class="text-lg text-stone-600 mb-8 leading-relaxed">
+                    Facilitamos la búsqueda de lo que necesita. Desde domótica avanzada hasta recuperación crítica de datos. Tecnología para particulares y empresas.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="scrollToSection('servicios')" class="px-6 py-3 bg-teal-600 text-white font-semibold rounded-lg shadow-md hover:bg-teal-700 transition-all-300">
+                        Explorar Servicios
+                    </button>
+                    <button onclick="scrollToSection('soluciones')" class="px-6 py-3 bg-white text-stone-700 border border-stone-300 font-semibold rounded-lg hover:bg-stone-50 transition-all-300">
+                        Tengo un Problema
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-stone-50 p-6 rounded-xl border border-stone-100 shadow-sm hover:shadow-md transition-all-300">
+                    <div class="text-3xl mb-2">🚀</div>
+                    <div class="text-2xl font-bold text-stone-900">Rendimiento</div>
+                    <p class="text-sm text-stone-500">Optimización máxima de hardware</p>
+                </div>
+                <div class="bg-stone-50 p-6 rounded-xl border border-stone-100 shadow-sm hover:shadow-md transition-all-300">
+                    <div class="text-3xl mb-2">💰</div>
+                    <div class="text-2xl font-bold text-stone-900">Ahorro</div>
+                    <p class="text-sm text-stone-500">Presupuestos optimizados</p>
+                </div>
+                <div class="bg-stone-50 p-6 rounded-xl border border-stone-100 shadow-sm hover:shadow-md transition-all-300">
+                    <div class="text-3xl mb-2">🛡️</div>
+                    <div class="text-2xl font-bold text-stone-900">Seguridad</div>
+                    <p class="text-sm text-stone-500">Protección de datos críticos</p>
+                </div>
+                <div class="bg-stone-50 p-6 rounded-xl border border-stone-100 shadow-sm hover:shadow-md transition-all-300 flex items-center justify-center">
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <section class="services-section p-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Botones de servicio -->
+        <div class="lg:col-span-1 space-y-3">
+            <button onclick="updateService('info')" id="btn-info" class="service-card w-full text-left p-4 rounded-lg border border-stone-200 hover:bg-stone-50 flex items-center justify-between group active">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl bg-blue-100 p-2 rounded-md">💻</span>
+                    <div>
+                        <h3 class="font-semibold text-stone-900">Informática</h3>
+                        <p class="text-xs text-stone-500">Soporte y Mantenimiento</p>
+                    </div>
+                </div>
+                <span class="text-stone-400">➔</span>
+            </button>
+
+            <button onclick="updateService('domotica')" id="btn-domotica" class="service-card w-full text-left p-4 rounded-lg border border-stone-200 hover:bg-stone-50 flex items-center justify-between group">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl bg-orange-100 p-2 rounded-md">🏠</span>
+                    <div>
+                        <h3 class="font-semibold text-stone-900">Domótica</h3>
+                        <p class="text-xs text-stone-500">Automatización Inteligente</p>
+                    </div>
+                </div>
+                <span class="text-stone-400">➔</span>
+            </button>
+
+            <button onclick="updateService('web')" id="btn-web" class="service-card w-full text-left p-4 rounded-lg border border-stone-200 hover:bg-stone-50 flex items-center justify-between group">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl bg-purple-100 p-2 rounded-md">🌐</span>
+                    <div>
+                        <h3 class="font-semibold text-stone-900">Servicios Web</h3>
+                        <p class="text-xs text-stone-500">Desarrollo y Presencia</p>
+                    </div>
+                </div>
+                <span class="text-stone-400">➔</span>
+            </button>
+
+            <button onclick="updateService('venta')" id="btn-venta" class="service-card w-full text-left p-4 rounded-lg border border-stone-200 hover:bg-stone-50 flex items-center justify-between group">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl bg-green-100 p-2 rounded-md">🛒</span>
+                    <div>
+                        <h3 class="font-semibold text-stone-900">Venta</h3>
+                        <p class="text-xs text-stone-500">Componentes y Equipos</p>
+                    </div>
+                </div>
+                <span class="text-stone-400">➔</span>
+            </button>
+        </div>
+
+        <!-- Contenido del servicio -->
+        <div id="service-content" class="lg:col-span-2 p-4 border border-stone-200 rounded-lg transition-opacity duration-300">
+            <!-- Aquí se cargará el contenido dinámico -->
+        </div>
+    </div>
+</section>
+
+
+        <section id="impacto" class="bg-stone-900 text-white rounded-3xl p-8 md:p-12 shadow-xl overflow-hidden relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">El Efecto Castinnova</h2>
+                    <p class="text-stone-300 mb-6">
+                        No solo arreglamos cosas; optimizamos su ecosistema tecnológico. Nuestro enfoque integral equilibra el rendimiento técnico con la eficiencia económica.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="text-teal-400 mt-1">✓</span>
+                            <div>
+                                <strong class="text-white block">Soporte Técnico Especializado</strong>
+                                <span class="text-stone-400 text-sm">Resolución rápida de incidencias hardware/software.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-teal-400 mt-1">✓</span>
+                            <div>
+                                <strong class="text-white block">Economía Real</strong>
+                                <span class="text-stone-400 text-sm">"Su bolsillo no duele": Precios justos y componentes duraderos.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-teal-400 mt-1">✓</span>
+                            <div>
+                                <strong class="text-white block">Modernización</strong>
+                                <span class="text-stone-400 text-sm">Desde domótica hasta la nube.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-stone-800/50 p-4 rounded-xl backdrop-blur-sm border border-stone-700/50">
+                    <h3 class="text-center text-sm font-semibold text-stone-400 mb-4 uppercase tracking-wider">Análisis de Valor Agregado</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-8 hover:shadow-lg transition-all-300 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <span class="text-9xl text-red-500">🚑</span>
+                </div>
+                <h3 class="text-2xl font-bold text-stone-900 mb-4 flex items-center gap-2">
+                    <span class="bg-red-100 text-red-600 p-2 rounded-lg text-xl">💾</span>
+                    Recuperación de Datos
+                </h3>
+                <p class="text-stone-600 mb-6 relative z-10">
+                    ¿Disco dañado? ¿Información perdida? Ofrecemos un servicio especializado en la extracción y recuperación de datos cruciales desde soportes dañados.
+                </p>
+                <div class="service-media-grid">
+    <div class="image-slot">
+        <img src="disco_1.png" alt="Foto antes" />
+    </div>
+
+    <div class="image-slot">
+        <img src="disco_2.png" alt="Foto proceso" />
+    </div>
+
+    <div class="image-slot">
+        <img src="disco_3.png" alt="Foto resultado" />
+    </div>
+</div>
+                <div class="bg-white/80 p-4 rounded-lg border border-red-100 backdrop-blur-sm relative z-10">
+                    <p class="text-sm font-semibold text-red-700">Crucial para empresas y recuerdos personales.</p>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-100 rounded-2xl p-8 hover:shadow-lg transition-all-300 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <span class="text-9xl text-blue-500">🛠️</span>
+                </div>
+                <h3 class="text-2xl font-bold text-stone-900 mb-4 flex items-center gap-2">
+                    <span class="bg-blue-100 text-blue-600 p-2 rounded-lg text-xl">⚙️</span>
+                    Reparación de Componentes
+                </h3>
+                <p class="text-stone-600 mb-6 relative z-10">
+                    Diagnóstico preciso y arreglo de fallos en dispositivos y equipos. Extendemos la vida útil de su tecnología para evitar compras innecesarias.
+                </p>
+                <div class="service-media-grid relative z-10 mb-4">
+    <div class="image-slot small">
+        <img src="diag.jpeg" alt="Diagnóstico">
+    </div>
+
+    <div class="image-slot small">
+        <img src="rep.jpeg" alt="Reparación">
+    </div>
+
+    <div class="image-slot small">
+        <img src="res.png" alt="Prueba final">
+    </div>
+</div>
+
+                <div class="bg-white/80 p-4 rounded-lg border border-blue-100 backdrop-blur-sm relative z-10">
+                    <p class="text-sm font-semibold text-blue-700">Mantenimiento Correctivo de Alto Nivel.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tarjeta de contacto (reemplazar en el footer) -->
+  <section class="contact-card" aria-labelledby="contacto-titulo">
+    <div class="contact-card-inner">
+      <div class="brand">
+        <img src="Logo de CastInnova.png" alt="Logotipo Castinnova" class="logo">
+      </div>
+
+      <div class="content">
+        <h3 id="contacto-titulo" class="title">¡Contáctanos y nota la diferencia!</h3>
+        <p class="subtitle">Servicio técnico, domótica y soluciones digitales con atención local en Jaén. Diagnóstico inicial gratuito.</p>
+
+        <ul class="details" role="list">
+          <li>
+            <span class="ic">📍</span>
+            <div>
+              <div class="dt-label">Dirección</div>
+              <div class="dt-value">CADE Jaén, C. Dr. Federico del Castillo, 1, Despacho 6.2, 23005 Jaén</div>
+            </div>
+          </li>
+
+          <li>
+            <span class="ic">💬</span>
+            <div>
+              <div class="dt-label">WhatsApp</div>
+              <div class="dt-value"><a href="https://wa.me/34662615070" target="_blank" rel="noopener noreferrer">+34 662 615 070</a></div>
+            </div>
+          </li>
+
+          <li>
+            <span class="ic">🗺️</span>
+            <div>
+              <div class="dt-label">Ver en mapa</div>
+              <div class="dt-value"><a href="https://maps.app.goo.gl/zNVX31YYMDfXkhPD9" target="_blank" rel="noopener noreferrer">Abrir Google Maps</a></div>
+            </div>
+          </li>
+
+          <li>
+            <span class="ic">⏰</span>
+            <div>
+              <div class="dt-label">Horario</div>
+              <div class="dt-value">Lun–Vie: 09:00–19:00 · Sáb: 10:00–14:00</div>
+            </div>
+          </li>
+        </ul>
+
+       <div class="actions">
+  <a class="btn primary"
+     href="mailto:hola@castinnova.com?subject=Consulta%20desde%20la%20web%20de%20Castinnova&body=Hola%20Castinnova%2C%20quisiera%20solicitar%20informaci%C3%B3n%20sobre...%0D%0A%0D%0A">
+     ✉️ Contactar por e-mail
+  </a>
+
+  <a class="btn secondary"
+     href="https://wa.me/34662615070?text=Hola%20Castinnova%2C%20necesito%20informaci%C3%B3n"
+     target="_blank" rel="noopener noreferrer">
+     💬 WhatsApp ahora
+  </a>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+        <section id="soluciones" class="bg-white rounded-2xl border border-stone-200 p-8 md:p-12 text-center shadow-sm scroll-mt-24">
+            <h2 class="text-3xl font-bold text-stone-900 mb-6">¿Qué necesita hoy؟</h2>
+            <p class="text-stone-500 mb-8 max-w-xl mx-auto">Seleccione su situación actual y le indicaremos la solución Castinnova ideal.</p>
+
+            <div class="max-w-md mx-auto relative">
+                <select id="problemSelector" onchange="showSolution()" class="w-full p-4 pl-6 pr-10 text-lg border-2 border-teal-100 rounded-xl bg-stone-50 focus:outline-none focus:border-teal-500 appearance-none text-stone-700 cursor-pointer shadow-sm">
+                    <option value="" disabled selected>Seleccione su problema...</option>
+                    <option value="slow">Mi ordenador va muy lento</option>
+                    <option value="data">He perdido archivos importantes</option>
+                    <option value="web">Necesito una página web para mi negocio</option>
+                    <option value="home">Quiero controlar las luces con el móvil</option>
+                    <option value="parts">Necesito piezas para mi PC</option>
+                </select>
+                <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none text-teal-600">
+                    ▼
+                </div>
+            </div>
+
+            <div id="solutionDisplay" class="mt-8 hidden opacity-0 transition-opacity duration-500">
+                <div class="inline-block p-6 bg-teal-50 border border-teal-200 rounded-xl max-w-lg">
+                    <div class="text-3xl mb-3" id="solIcon">✨</div>
+                    <h4 class="text-xl font-bold text-teal-900 mb-2" id="solTitle">Título Solución</h4>
+                    <p class="text-teal-800" id="solDesc">Descripción de la solución.</p>
+                    <div class="mt-4 pt-4 border-t border-teal-200 text-sm font-semibold text-teal-700">
+                        Servicio recomendado: <span id="solService" class="bg-white px-2 py-1 rounded border border-teal-200 ml-1">Servicio</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+
+    <script src="scripts.js"></script>
+</body>
+</html>
